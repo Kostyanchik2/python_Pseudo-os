@@ -17,7 +17,7 @@ jobs:
           pip install pyinstaller
           pyinstaller --onefile --name PseudoOS.exe main.py
 
-        - uses: stefanzweifel/git-auto-commit-action@v5
+      - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: Сборка
           file_pattern: PseudoOS.exe
