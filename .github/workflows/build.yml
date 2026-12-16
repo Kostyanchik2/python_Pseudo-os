@@ -1,0 +1,28 @@
+name: EXE
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: |
+          pip install pyinstaller
+          pyinstaller --onefile --name PseudoOS.exe main.py
+
+      - uses: stefanzweifel/git-auto-commit-action@v5
+          with:
+            commit_message: Сборка
+            file_pattern: PseudoOS.exe
+        
+
+      
+  
+      
