@@ -1,23 +1,36 @@
 import os
 import sys
+import notepad
 dirs = [
     "C:/System"
 ]
 dirs_old = [
     dirs
 ]
+files = [
+    "C:/kernel.sys"
+]
+files_old = [
+    files
+]
 def ru():
     global dirs
     global dirs_old
+    global files
+    global files_old
     cmd = input("C:/:")
     if cmd == "mkdir":
-        d = input("Название папки")
+        d = input("Название папки: ")
         if d == "":
             print("ti ho?")
             return
-        dirs = dirs_old + [d]
+        dirs.append(d)
         dirs_old = dirs
     if cmd == "ls":
         print(dirs)
+        print(files)
+    if cmd == "notepad":
+        notepad.notepad(files)
+        files_old = [files]
 while True:
     ru()
