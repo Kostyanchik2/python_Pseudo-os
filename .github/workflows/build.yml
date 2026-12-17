@@ -1,0 +1,30 @@
+name: Build EXE
+
+on:
+  workflow_dispatch
+
+jobs:
+  buils-windows-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Копируем
+        uses: actions/checkout@v4
+
+      - name: Устанавливаем пайтон
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: PyInstaller
+        run: pip install pyinstaller
+
+      - name: Сборка
+        run: pyinstaller --onefile --name "Pseudo-OS" main.py
+
+      - name: Зарузка
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pseudo-OS-Windows
+          path: dist/Pseudo-OS.exe
+
