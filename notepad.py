@@ -15,10 +15,10 @@ class notepad:
 
         if proverka == 1:
             print(text.text_local)
-            choice = input("Данный файл есть, перезаписать? Y/N").lower()
+            choice = input("Данный файл есть, перезаписать? Y/N: ").lower()
             if choice == "y":
                 text.text_local = text_its
         else:
             files.append(self.filename)
-            text.text_local = text
+            text.text_local = text_its
 
