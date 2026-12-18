@@ -4,6 +4,7 @@ class notepad:
         try:
             text_old = self.text
         except AttributeError:
+            text_old = False
             pass
         text = input("Введите текст: ")
         self.filename = input("Имя файла: ")
