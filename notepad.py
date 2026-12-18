@@ -3,7 +3,7 @@ class notepad:
     def __init__(self, files):
         try:
             text_old = self.text
-        except NameError:
+        except AttributeError:
             pass
         text = input("Введите текст: ")
         self.filename = input("Имя файла: ")
@@ -18,7 +18,7 @@ class notepad:
         proverka = Proverka(self, files)
 
         if proverka == 1:
-            print(self.text_old)
+            print(text_old)
             choice = input("Данный файл есть, перезаписать? Y/N").lower()
             if choice == "y":
                 self.text = text
