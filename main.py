@@ -1,6 +1,7 @@
 import os
 import sys
 import notepad
+import text
 dirs = [
     "C:/System"
 ]
