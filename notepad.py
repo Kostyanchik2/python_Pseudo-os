@@ -6,6 +6,7 @@ class notepad:
 
         def Proverka(self, files):
             if self.filename in files:
+                self.text = text
                 return 1
             else:
                 return 0
@@ -16,7 +17,7 @@ class notepad:
             print(self.text)
             choice = input("Данный файл есть, перезаписать? Y/N").lower()
             if choice == "y":
-                files.append(self.filename)
+                self.text = text
         else:
             files.append(self.filename)
             self.text = text
