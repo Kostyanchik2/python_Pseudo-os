@@ -31,6 +31,7 @@ def ru():
         print(files)
     if cmd == "notepad":
         notepad.notepad(files)
+        notepad.text = text_local
         files_old = [files]
 while True:
     ru()
